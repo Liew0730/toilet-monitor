@@ -1,0 +1,11 @@
+# Prevent any script execution inside the uploads directory - only image
+# files should ever live here, but this is a defence-in-depth measure.
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<FilesMatch "\.(php|php\d?|phtml|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
+
+Options -ExecCGI
+AddHandler cgi-script .php .php3 .php4 .php5 .php7 .phtml .pl .py .cgi
