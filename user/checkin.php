@@ -87,9 +87,43 @@ require_once __DIR__ . '/../includes/header.php';
         <input type="hidden" name="toilet_id" value="<?= $toiletId ?>">
 
         <div class="form-group">
-            <label for="photos">Photos of toilet condition (before)</label>
-            <input type="file" id="photos" name="photos[]" accept="image/*" capture="environment" multiple required>
-            <div class="help-text">You can select multiple photos. JPG, PNG or WEBP, up to 5MB each.</div>
+            <label>Photos of toilet condition (before) <span class="text-danger">*</span></label>
+            <div class="camera-uploader-widget">
+                <input type="file" id="photos" name="photos[]" accept="image/*" capture="environment" multiple required style="display:none;">
+
+                <div class="camera-controls-bar">
+                    <button type="button" class="btn-camera btn-open-camera">
+                        📷 Open Live Camera
+                    </button>
+                    <button type="button" class="btn-camera btn-camera-sec btn-choose-file">
+                        📁 Select from Album/Files
+                    </button>
+                    <span class="photo-count-badge"></span>
+                </div>
+
+                <!-- Live Camera Viewport -->
+                <div class="camera-box">
+                    <div class="camera-video-wrapper">
+                        <video class="camera-video" playsinline muted autoplay></video>
+                        <div class="camera-overlay-grid"></div>
+                    </div>
+                    <div class="camera-actions-bar">
+                        <button type="button" class="camera-tool-btn btn-switch-camera" title="Switch Camera">🔄 Switch</button>
+                        <button type="button" class="btn-snap btn-snap-photo" title="Take Snapshot">📸</button>
+                        <button type="button" class="camera-tool-btn btn-close-camera" title="Close Camera">✖ Close</button>
+                    </div>
+                </div>
+
+                <!-- Drag and drop zone -->
+                <div class="camera-dropzone btn-choose-file">
+                    <div class="camera-dropzone-icon">📸</div>
+                    <div class="camera-dropzone-text">Click <strong>"Open Live Camera"</strong> to snap photos directly, or drop/browse images here</div>
+                    <div class="help-text">Supports JPG, PNG, WEBP &bull; Max 5MB each &bull; Multiple photos supported</div>
+                </div>
+
+                <!-- Captured / selected photos preview list -->
+                <div class="camera-preview-list"></div>
+            </div>
         </div>
 
         <div class="form-group">
